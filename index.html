@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Valentine for My Ponnee</title>
+
+<style>
+    body {
+        margin: 0;
+        font-family: 'Poppins', sans-serif;
+        color: #eaf3ff;
+        overflow: hidden;
+        background: linear-gradient(#001227, #003366);
+    }
+
+    /* Background image */
+    body::before {
+        content: "";
+        position: fixed;
+        top: 0; 
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: url("https://i.imgur.com/EzTxB4k.jpeg");
+        background-size: cover;
+        background-position: center;
+        opacity: 0.55;
+        z-index: -3;
+    }
+
+    /* Floating stars */
+    .star {
+        position: fixed;
+        width: 4px;
+        height: 4px;
+        background: white;
+        border-radius: 50%;
+        box-shadow: 0 0 8px #fff;
+        animation: float 6s linear infinite;
+        opacity: 0.9;
+        z-index: -1;
+    }
+
+    @keyframes float {
+        0% { transform: translateY(0px); opacity: 0.4; }
+        50% { opacity: 1; }
+        100% { transform: translateY(-900px); opacity: 0; }
+    }
+
+    .screen {
+        display: none;
+        text-align: center;
+        padding: 40px;
+        animation: fadeIn 1s ease forwards;
+        text-shadow: 0 0 10px #b3cdff, 0 0 20px #88aaff;
+        font-size: 22px;
+    }
+
+    .active { display: block; }
+
+    @keyframes fadeIn {
+        from { opacity: 0; transform: scale(0.95); }
+        to { opacity: 1; transform: scale(1); }
+    }
+
+    button {
+        padding: 14px 28px;
+        margin: 10px;
+        border: none;
+        border-radius: 10px;
+        font-size: 20px;
+        background: #7fb4ff;
+        color: #002244;
+        cursor: pointer;
+        box-shadow: 0 0 10px #a6c6ff;
+        font-weight: bold;
+    }
+
+    button:hover {
+        transform: scale(1.08);
+        box-shadow: 0 0 20px #c6ddff;
+    }
+
+    .message {
+        margin-top: 20px;
+        font-size: 22px;
+        font-weight: bold;
+        color: #fff;
+    }
+</style>
+
+<script>
+// stars
+function createStars() {
+    for (let i = 0; i < 90; i++) {
+        let s = document.createElement("div");
+        s.classList.add("star");
+        s.style.left = Math.random() * window.innerWidth + "px";
+        s.style.top = (Math.random() * window.innerHeight + 100) + "px";
+        s.style.animationDelay = Math.random() * 6 + "s";
+        document.body.appendChild(s);
+    }
+}
+window.onload = createStars;
+
+// show screen
+function show(id) {
+    document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+}
+
+// auto move
+function auto(nextScreen) {
+    setTimeout(() => show(nextScreen), 1700);
+}
+
+// Q1
+function q1() {
+    document.getElementById("q1msg").innerHTML =
+        "nee jenichatheee nik vendi aahnu(06/02/2004) ....🌝🌷<br>😘 Kiss from Anthuuu";
+    auto("s3");
+}
+
+// Q2
+function q2() {
+    document.getElementById("q2msg").innerHTML =
+        "ohh woww Im happy that u loved me the moment u saw me ..ummaaa🌝😚<br>😘 Kiss from Anthuuu";
+    auto("s4");
+}
+
+// Q3
+function q3(ans) {
+    if (ans === "Anthuuu") {
+        document.getElementById("q3msg").innerHTML =
+            "not only in this world But in the whole universe and Whole Anthuuuuu loves you Moreeee<br>😘 Kiss from Anthuuu";
+        auto("s5");
+    } else {
+        document.getElementById("q3msg").innerHTML =
+            "Sorry anthu said he loves you more... A bit possessive 🙂‍↔️";
+    }
+}
+
+// Q4
+function q4() {
+    document.getElementById("q4msg").innerHTML =
+        "You matter to me most ponneee 🥹..You are my only priority<br>😘 Kiss from Anthuuu";
+    auto("s6");
+}
+
+// Valentine final
+function finalQ(ans) {
+    if (ans === "Yes") {
+        document.getElementById("valmsg").innerHTML =
+            "The best decision of your life, a chance for me to Love you and I'm Being Loved by this Princess🥹🥹🥹🌷.I love you.";
+        setTimeout(() => show("last"), 2000);
+    } else {
+        document.getElementById("valmsg").innerHTML =
+            "pattathilllaaaaa pattathillaaa you are already made for each other";
+    }
+}
+</script>
+
+</head>
+<body>
+
+<!-- SCREEN 1 -->
+<div id="s1" class="screen active">
+    <h1 style="font-size:42px;">Hi Kunjeeee ❤️</h1>
+    <button onclick="show('s2')">Start</button>
+</div>
+
+<!-- Q1 -->
+<div id="s2" class="screen">
+    <h2>1. When was us officially in a relationship?</h2>
+    <button onclick="q1()">27/09/25</button>
+    <button onclick="q1()">27/08/25</button>
+    <button onclick="q1()">06/02/2004</button>
+    <div id="q1msg" class="message"></div>
+</div>
+
+<!-- Q2 -->
+<div id="s3" class="screen">
+    <h2>2. What did you felt the moment u saw me?</h2>
+    <button onclick="q2()">Love</button>
+    <button onclick="q2()">puchamm</button>
+    <button onclick="q2()">ethaa ee shalyam</button>
+    <div id="q2msg" class="message"></div>
+</div>
+
+<!-- Q3 -->
+<div id="s4" class="screen">
+    <h2>3. Who in the world Loves you more?</h2>
+    <button onclick="q3('Parents')">Parents</button>
+    <button onclick="q3('Friends')">Friends</button>
+    <button onclick="q3('Anthuuu')">Anthuuu</button>
+    <div id="q3msg" class="message"></div>
+</div>
+
+<!-- Q4 -->
+<div id="s5" class="screen">
+    <h2>4. What makes me the most happiest person?</h2>
+    <button onclick="q4()">You</button>
+    <div id="q4msg" class="message"></div>
+</div>
+
+<!-- Valentine -->
+<div id="s6" class="screen">
+    <h2>This is an important question in our life, Think and Respond</h2>
+    <p>Valland angg aaloikkallee... Answer simple alleee</p>
+    <h2>Will you be my Valentine Ponnee? ❤️</h2>
+    <button onclick="finalQ('Yes')">Yes</button>
+    <button onclick="finalQ('No')">No</button>
+    <div id="valmsg" class="message"></div>
+</div>
+
+<!-- FINAL PAGE -->
+<div id="last" class="screen">
+    <h2 style="line-height:1.6; font-size:22px;">
+        I ,<b>Alin Asokan</b> whom you have met on a day when It was full crowded,
+        Who was shattered into peices by heart then, Still Who chose to Love you the moment when I went deep into your smile.<br><br>
+        Im confessing myself of loving you till eternity, Holding your sorrows as Ours, Laughing out your happiness as Ours,
+        All your struggles as Ours, and being there for you even in rainy and sunny days, Stormy and calm days, Winter and Summer times,
+        Plucking and watering flowers on Spring.<br><br>
+        I Promise on my life and death That I'll keep you the most happiest lady ever Lived in this Universe.
+        The moment when you weren't here I start missing you that I miss a part myself thay has blended into the connection of us.<br><br>
+        I'll save,Secure and promise to keep this love of mine for you even After my death.
+        All I need is ,All I ever want is You.<br><br>
+        I Love You Arya,I love you more than Myself And I believe My birth was to be with you,
+        The meaning of my Life is all upon Loving you Always .<br><br>
+        Again I promise to be with you forever As your companion,As your Life , as your partner and as the One who would chose you always no matter what.<br><br>
+        <b>I love You💋💞</b>
+    </h2>
+</div>
+
+</body>
+</html>
